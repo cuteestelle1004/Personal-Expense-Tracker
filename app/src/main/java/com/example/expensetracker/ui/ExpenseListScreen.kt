@@ -52,10 +52,18 @@ fun ExpenseListScreen(
         }
     ) { padding ->
         Column(Modifier.padding(padding).padding(16.dp)) {
-            Text("This month: " + money(state.totalForMonth),
-                style = MaterialTheme.typography.headlineSmall)
-            Text("Since ${day(state.rangeFrom)}: " + money(state.rangeTotal),
-                style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "This Month: ${money(state.totalForMonth)}",
+                style = MaterialTheme.typography.headlineSmall
+            )
+            Text(
+                text = "Filtered Total: ${money(state.rangeTotal)}",
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                text = "Date Range: ${day(state.rangeFrom)} - ${day(state.rangeTo)}",
+                style = MaterialTheme.typography.bodyMedium
+            )
             Spacer(Modifier.height(8.dp))
             CategoryChips(selected = state.filterCategory, onSelect = onFilter)
             Spacer(Modifier.height(12.dp))
